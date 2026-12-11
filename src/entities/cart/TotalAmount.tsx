@@ -1,10 +1,14 @@
-import { useCartContext } from "./context/useCartContext";
 import { Group, Text } from "@mantine/core";
 
 import styles from "./TotalAmount.module.scss";
+import { useAppSelector } from "../../app/store/store";
 
 export const TotalAmount = () => {
-  const { sumUpTotal } = useCartContext();
+  const cart = useAppSelector((state) => state.cartStore.cart);
+
+  const sum = cart.reduce((acc, curentPrice) => {
+    return acc + curentPrice.quantity * curentPrice.unitPrice;
+  }, 0);
 
   return (
     <Group
@@ -19,7 +23,7 @@ export const TotalAmount = () => {
         Total
       </Text>
       <Text c="customGray.9" fw={600} fz="md" lh="24px">
-        $ {sumUpTotal()}
+        $ {sum}
       </Text>
     </Group>
   );

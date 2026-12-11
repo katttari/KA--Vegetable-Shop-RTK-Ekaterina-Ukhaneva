@@ -1,11 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Container, Stack, Title } from "@mantine/core";
 import { ProductList } from "../widgets/productList";
 import { Header } from "../widgets/header";
 import { PreviewCart } from "../widgets/cart";
+import { useAppSelector } from "../app/store/store";
 
 export const CatalogPage = () => {
   const [showPreviewCart, setShowPreviewCart] = useState<boolean>(false);
+  const cart = useAppSelector((state) => state.cartStore.cart);
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
   const handleClick = () => {
     setShowPreviewCart((prev) => !prev);

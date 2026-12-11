@@ -1,4 +1,3 @@
-import { useCartContext } from "./context/useCartContext";
 import { Flex, Group, Image } from "@mantine/core";
 import clsx from "clsx";
 import {
@@ -9,6 +8,8 @@ import {
 import type { CartItemData } from "./types";
 
 import styles from "./CartItem.module.scss";
+import { useAppDispatch } from "../../app/store/store";
+import { operationCartItem } from "./slice/cartSlice";
 
 interface CartItemProps {
   id: number;
@@ -29,9 +30,9 @@ export const CartItem = ({
   unitPrice,
   lastIndex,
 }: CartItemProps) => {
-  const { operationCartItem } = useCartContext();
+  const dispatch = useAppDispatch();
 
-  const currentItem: CartItemData = {
+  const item: CartItemData = {
     id,
     imageSrc,
     title,
@@ -41,11 +42,11 @@ export const CartItem = ({
   };
 
   const handleIncrement = () => {
-    operationCartItem(currentItem, "plus");
+    dispatch(operationCartItem({ currentItem: item, operation: "plus" }));
   };
 
   const handleDecrement = () => {
-    operationCartItem(currentItem, "minus");
+    dispatch(operationCartItem({ currentItem: item, operation: "minus" }));
   };
 
   return (

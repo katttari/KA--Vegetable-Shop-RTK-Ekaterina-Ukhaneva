@@ -1,14 +1,9 @@
 import { CatalogPage } from "../pages";
-import { CartProvider } from "./providers/CartProvider";
 
 import "./App.css";
 
 function App() {
-  return (
-    <CartProvider>
-      <CatalogPage />
-    </CartProvider>
-  );
+  return <CatalogPage />;
 }
 
 export default App;

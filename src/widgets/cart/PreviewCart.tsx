@@ -1,5 +1,3 @@
-import { useCartContext } from "../../entities/cart/context/useCartContext";
-
 import { Flex, Text } from "@mantine/core";
 
 import { CartItem } from "../../entities/cart/CartItem";
@@ -8,9 +6,10 @@ import { TotalAmount } from "../../entities/cart/TotalAmount";
 import { ImgEmptyCart } from "../../shared/assets";
 
 import styles from "./PreviewCart.module.scss";
+import { useAppSelector } from "../../app/store/store";
 
 export const PreviewCart = () => {
-  const { cart } = useCartContext();
+  const cart = useAppSelector((state) => state.cartStore.cart);
   const cartLength = cart.length;
 
   return cartLength === 0 ? (

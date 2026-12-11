@@ -33,7 +33,7 @@ describe("ProductList", () => {
   });
 
   it("shows loaders first, then products", async () => {
-    renderWithProviders(<ProductList />, { withCartProvider: true });
+    renderWithProviders(<ProductList />);
 
     expect(screen.getAllByLabelText("loading")).toHaveLength(8);
     expect(await screen.findByText("Carrot")).toBeInTheDocument();

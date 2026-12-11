@@ -3,6 +3,8 @@ import { describe, it, expect, afterEach, beforeEach } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "../../tests/renderWithProviders";
 import { PreviewCart } from "./PreviewCart";
+import { store } from "../../app/store";
+import { clearCart, addToCart } from "../../entities/cart/slice/cartSlice";
 
 const strawberry = {
   id: 2,
@@ -25,16 +27,13 @@ const mango = {
 // "PreviewCart"
 describe("PreviewCart", () => {
   beforeEach(() => {
-    localStorage.setItem("cart", JSON.stringify([strawberry]));
-  });
-
-  afterEach(() => {
-    localStorage.clear();
+    store.dispatch(clearCart());
+    store.dispatch(addToCart(strawberry));
   });
 
   it("renders an increased quantity and price upon clicking the + sign", async () => {
     const user = userEvent.setup();
-    renderWithProviders(<PreviewCart />, { withCartProvider: true });
+    renderWithProviders(<PreviewCart />);
 
     const priceOfProduct = within(screen.getByRole("listitem")).getByText(
       "$ 50",
@@ -54,7 +53,7 @@ describe("PreviewCart", () => {
 
   it("checks if the quantity of an item in the cart is 1; if it is, clicking the '-' button removes the item", async () => {
     const user = userEvent.setup();
-    renderWithProviders(<PreviewCart />, { withCartProvider: true });
+    renderWithProviders(<PreviewCart />);
 
     const nameOfProduct = within(screen.getByRole("listitem")).getByText(
       "Strawberry",
@@ -72,7 +71,7 @@ describe("PreviewCart", () => {
 
   it("when the only item is removed from the cart, an empty cart state—'Your cart is empty!'—is rendered", async () => {
     const user = userEvent.setup();
-    renderWithProviders(<PreviewCart />, { withCartProvider: true });
+    renderWithProviders(<PreviewCart />);
 
     const nameOfProduct = within(screen.getByRole("listitem")).getByText(
       "Strawberry",
@@ -90,9 +89,9 @@ describe("PreviewCart", () => {
   });
 
   it("if there are multiple items, the total amount is calculated correctly when the quantity is increased", async () => {
-    localStorage.setItem("cart", JSON.stringify([strawberry, mango]));
+    store.dispatch(addToCart(mango));
     const user = userEvent.setup();
-    renderWithProviders(<PreviewCart />, { withCartProvider: true });
+    renderWithProviders(<PreviewCart />);
 
     const totalPriceBefore = screen.getByText("$ 150");
     expect(totalPriceBefore).toBeInTheDocument();

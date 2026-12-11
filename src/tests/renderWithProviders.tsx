@@ -1,28 +1,14 @@
 import type { ReactElement, ReactNode } from "react";
 import { render } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
-import { CartProvider } from "../app/providers/CartProvider";
-import { type CartContextValue, CartContext } from "../entities/cart";
+import { Provider } from "react-redux";
+import { store } from "../app/store/store";
 
-interface Options {
-  cart?: CartContextValue;
-  withCartProvider?: boolean;
-}
-
-export const renderWithProviders = (
-  ui: ReactElement,
-  { cart, withCartProvider = false }: Options = {},
-) => {
+export const renderWithProviders = (ui: ReactElement) => {
   const Wrapper = ({ children }: { children: ReactNode }) => (
-    <MantineProvider>
-      {cart ? (
-        <CartContext.Provider value={cart}>{children}</CartContext.Provider>
-      ) : withCartProvider ? (
-        <CartProvider>{children}</CartProvider>
-      ) : (
-        children
-      )}
-    </MantineProvider>
+    <Provider store={store}>
+      <MantineProvider>{children}</MantineProvider>
+    </Provider>
   );
 
   return render(ui, { wrapper: Wrapper });

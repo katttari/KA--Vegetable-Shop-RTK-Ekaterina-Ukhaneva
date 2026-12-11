@@ -3,6 +3,8 @@ import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "../../tests/renderWithProviders";
 import { Header } from "./Header";
+import { store } from "../../app/store";
+import { addToCart, clearCart } from "../../entities/cart/slice/cartSlice";
 
 const strawberry = {
   id: 2,
@@ -22,23 +24,23 @@ const mango = {
   imageSrc: "Mango///",
 };
 
-const handleClick = vi.fn();
+const handleClick = vi.fn(); 
 
 // "Header"
 describe("Header", () => {
   beforeEach(() => {
-    localStorage.setItem("cart", JSON.stringify([strawberry, mango]));
+    store.dispatch(clearCart());
   });
 
   afterEach(() => {
-    localStorage.clear();
     vi.clearAllMocks();
   });
 
   it("the badge should correctly display the number of items in the cart", () => {
-    renderWithProviders(<Header onCartClick={handleClick} />, {
-      withCartProvider: true,
-    });
+    store.dispatch(addToCart(strawberry));
+    store.dispatch(addToCart(mango));
+
+    renderWithProviders(<Header onCartClick={handleClick} />);
 
     const buttonCart = screen.getByRole("button", {
       name: /cart-button/i,
@@ -49,10 +51,7 @@ describe("Header", () => {
   });
 
   it("if the cart is empty, the badge is not displayed", () => {
-    localStorage.clear();
-    renderWithProviders(<Header onCartClick={handleClick} />, {
-      withCartProvider: true,
-    });
+    renderWithProviders(<Header onCartClick={handleClick} />);
 
     const buttonCart = screen.getByRole("button", {
       name: /cart-button/i,
@@ -65,9 +64,7 @@ describe("Header", () => {
 
   it("calls onCartClick when the cart button is clicked", async () => {
     const user = userEvent.setup();
-    renderWithProviders(<Header onCartClick={handleClick} />, {
-      withCartProvider: true,
-    });
+    renderWithProviders(<Header onCartClick={handleClick} />);
 
     const buttonCart = screen.getByRole("button", {
       name: /cart-button/i,

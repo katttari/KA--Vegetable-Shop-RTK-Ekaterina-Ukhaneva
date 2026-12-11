@@ -1,18 +1,28 @@
 import { SimpleGrid, Text } from "@mantine/core";
-import { LoadingCard, ProductCard, useProducts } from "../../entities/product";
-import { useCartContext } from "../../entities/cart";
+import { LoadingCard, ProductCard } from "../../entities/product";
+
+import { useAppSelector, useAppDispatch } from "../../app/store/store";
+import { useEffect } from "react";
+import { getProducts } from "../../entities/product/slice/getProductsThunks";
+import { addToCart } from "../../entities/cart/slice/cartSlice";
 
 export const ProductList = () => {
-  const { addToCart } = useCartContext();
-  const { dataProducts, isLoading, errorMessage } = useProducts();
+  const { products, isLoading, error } = useAppSelector(
+    (state) => state.productStore,
+  );
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(getProducts());
+  }, [dispatch]);
 
   const emptyArray = ["", "", "", "", "", "", "", ""];
 
   return (
     <>
-      {errorMessage && (
+      {error && (
         <Text c="red.9" fw={400}>
-          {errorMessage}
+          {error}
         </Text>
       )}
       <SimpleGrid
@@ -26,7 +36,7 @@ export const ProductList = () => {
           ? emptyArray.map((_, index) => {
               return <LoadingCard key={index} />;
             })
-          : dataProducts.map((item) => {
+          : products.map((item) => {
               return (
                 <ProductCard
                   key={item.id}
@@ -35,14 +45,16 @@ export const ProductList = () => {
                   price={item.price}
                   imageSrc={item.image}
                   onAdd={(quantity) =>
-                    addToCart({
-                      id: item.id,
-                      imageSrc: item.image,
-                      title: item.title,
-                      weightLabel: item.weightLabel,
-                      quantity,
-                      unitPrice: item.price,
-                    })
+                    dispatch(
+                      addToCart({
+                        id: item.id,
+                        imageSrc: item.image,
+                        title: item.title,
+                        weightLabel: item.weightLabel,
+                        quantity,
+                        unitPrice: item.price,
+                      }),
+                    )
                   }
                 />
               );

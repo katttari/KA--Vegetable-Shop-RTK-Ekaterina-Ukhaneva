@@ -3,6 +3,8 @@ import { describe, it, afterEach, beforeEach, vi, expect } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "../tests/renderWithProviders";
 import App from "./App";
+import { clearCart } from "../entities/cart/slice/cartSlice";
+import { store } from "./store";
 
 const API = [
   {
@@ -23,24 +25,26 @@ const API = [
   },
 ];
 
-
-vi.mock("../entities/product/api/productApi", () => ({
-  getAllProducts: vi.fn(() => Promise.resolve(API)),
-}));
-
 // "App"
 describe("App", () => {
   beforeEach(() => {
-    localStorage.clear();
+    store.dispatch(clearCart());
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() =>
+        Promise.resolve({ ok: true, json: () => Promise.resolve(API) }),
+      ),
+    );
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.clearAllMocks();
   });
 
   it("when the 'Add to Cart' button is clicked, the badge value on the cart button in the header updates correctly", async () => {
     const user = userEvent.setup();
-    renderWithProviders(<App />, { withCartProvider: false });
+    renderWithProviders(<App />);
 
     const buttonCart = screen.getByRole("button", {
       name: /cart-button/i,

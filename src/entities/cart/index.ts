@@ -1,11 +1,8 @@
 export { CartItem } from "./CartItem";
 export { TotalAmount } from "./TotalAmount";
 
-export type { CartItemData, CartContextValue } from "./types";
+export type { CartItemData } from "./types";
 
-export { CartContext } from "./context/CartContext";
-export { useCartContext } from "./context/useCartContext";
-
-export { useCart } from "./hooks/useCart";
+export { default as cartReducer } from "./slice/cartSlice";
 
 export { getItemsLocalStorage } from "./getItemsLocalStorage";

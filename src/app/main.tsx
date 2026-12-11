@@ -5,11 +5,15 @@ import App from "./App.tsx";
 
 import { MantineProvider } from "./providers/MantineProvider";
 import "@mantine/core/styles.css";
+import { Provider } from "react-redux";
+import { store } from "./store/store.ts";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <MantineProvider>
-      <App />
+      <Provider store={store}>
+        <App />
+      </Provider>
     </MantineProvider>
   </StrictMode>,
 );

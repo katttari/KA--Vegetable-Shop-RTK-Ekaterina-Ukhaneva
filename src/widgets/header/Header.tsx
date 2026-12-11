@@ -1,16 +1,16 @@
-import { useCartContext } from "../../entities/cart/context/useCartContext";
 import { Group } from "@mantine/core";
 import { CartIconWhite, HeaderLogo } from "../../shared/assets";
 import { CustomerBadge, CustomerButton } from "../../shared/components";
 
 import styles from "./Header.module.scss";
+import { useAppSelector } from "../../app/store/store";
 
 export interface HeaderProps {
   onCartClick: () => void;
 }
 
 export const Header = ({ onCartClick }: HeaderProps) => {
-  const { cart } = useCartContext();
+  const cart = useAppSelector((state) => state.cartStore.cart);
 
   const totalCountItems = () => {
     const count = cart.reduce((acc, curentPrice) => {
