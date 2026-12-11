@@ -1,5 +1,5 @@
 import { screen, within } from "@testing-library/react";
-import { describe, it, expect, afterEach, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "../../tests/renderWithProviders";
 import { PreviewCart } from "./PreviewCart";
