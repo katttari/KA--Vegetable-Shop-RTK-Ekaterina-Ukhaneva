@@ -4,10 +4,11 @@ import { ProductList } from "../widgets/productList";
 import { Header } from "../widgets/header";
 import { PreviewCart } from "../widgets/cart";
 import { useAppSelector } from "../app/store/store";
+import { selectCart } from "../entities/cart/slice/cartSlice";
 
 export const CatalogPage = () => {
   const [showPreviewCart, setShowPreviewCart] = useState<boolean>(false);
-  const cart = useAppSelector((state) => state.cartStore.cart);
+  const cart = useAppSelector(selectCart);
 
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));

@@ -4,21 +4,23 @@ import { CustomerBadge, CustomerButton } from "../../shared/components";
 
 import styles from "./Header.module.scss";
 import { useAppSelector } from "../../app/store/store";
+import { selectCartTotalCount } from "../../entities/cart/slice/cartSlice";
 
 export interface HeaderProps {
   onCartClick: () => void;
 }
 
 export const Header = ({ onCartClick }: HeaderProps) => {
-  const cart = useAppSelector((state) => state.cartStore.cart);
+  // const cart = useAppSelector((state) => state.cartStore.cart);
+  const totalCount = useAppSelector(selectCartTotalCount);
 
-  const totalCountItems = () => {
-    const count = cart.reduce((acc, curentPrice) => {
-      return acc + curentPrice.quantity;
-    }, 0);
+  // const totalCountItems = () => {
+  //   const count = cart.reduce((acc, curentPrice) => {
+  //     return acc + curentPrice.quantity;
+  //   }, 0);
 
-    return count;
-  };
+  //   return count;
+  // };
 
   return (
     <Group
@@ -39,9 +41,9 @@ export const Header = ({ onCartClick }: HeaderProps) => {
         variant="filled"
         color="customGreen"
         aria-label="cart-button"
-        miw={totalCountItems() > 0 ? "174px" : "144px"}
+        miw={totalCount > 0 ? "174px" : "144px"}
         leftSection={
-          totalCountItems() > 0 && (
+          totalCount > 0 && (
             <CustomerBadge
               miw={20}
               h={20}
@@ -53,7 +55,7 @@ export const Header = ({ onCartClick }: HeaderProps) => {
               aria-label="cart-badge"
               px={3}
             >
-              {totalCountItems()}
+              {totalCount}
             </CustomerBadge>
           )
         }

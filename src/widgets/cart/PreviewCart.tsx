@@ -7,12 +7,17 @@ import { ImgEmptyCart } from "../../shared/assets";
 
 import styles from "./PreviewCart.module.scss";
 import { useAppSelector } from "../../app/store/store";
+import {
+  selectCart,
+  selectIsCartEmpty,
+} from "../../entities/cart/slice/cartSlice";
 
 export const PreviewCart = () => {
-  const cart = useAppSelector((state) => state.cartStore.cart);
-  const cartLength = cart.length;
+  // const cart = useAppSelector((state) => state.cartStore.cart);
+  const cart = useAppSelector(selectCart);
+  const cartLength = useAppSelector(selectIsCartEmpty);
 
-  return cartLength === 0 ? (
+  return cartLength ? (
     <CartCardWrapper className={styles.cardWrapper} h={227} maw={301}>
       <Flex
         gap="lg"
